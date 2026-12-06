@@ -1,0 +1,1360 @@
+{
+  "diagramType": 2,
+  "data": {
+    "nodes": [
+      {
+        "id": "4a63039c-395f-47ba-bd96-e6582ac0186d",
+        "type": "Table",
+        "position": {
+          "x": 1081.4166666666667,
+          "y": 227
+        },
+        "data": {
+          "label": "PERSONA",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "502b47a6-e45c-4755-b449-fae58e52aede",
+              "name": "dni",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "b1333f1e-9215-418c-a46e-b956b6ab87be",
+              "name": "nombre",
+              "type": "VARCHAR(n)",
+              "position": 0,
+              "isPrimaryKey": false,
+              "size": "100"
+            },
+            {
+              "id": "0e9a88ad-a295-40f1-8161-8d7816836b0e",
+              "name": "apellido",
+              "type": "VARCHAR(n)",
+              "position": 0,
+              "isPrimaryKey": false,
+              "size": "100"
+            },
+            {
+              "id": "343a0252-c9e7-426c-81c6-a7caffc61927",
+              "name": "cuil",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": false
+            },
+            {
+              "id": "65c6ddb0-287f-4db6-8154-c85fb5b75b47",
+              "name": "telefono",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": false
+            },
+            {
+              "id": "1cf590c8-b9fc-4671-9ce1-6f5bb6023ff7",
+              "name": "email",
+              "type": "VARCHAR(n)",
+              "position": 0,
+              "isPrimaryKey": false,
+              "size": "100"
+            }
+          ],
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 176
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "4f3e9c20-911e-451b-95bf-ea771c801973",
+        "type": "Table",
+        "position": {
+          "x": 617.875,
+          "y": 206.33333333333331
+        },
+        "data": {
+          "label": "CLIENTE",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "fk_eb27557d-a87f-49b8-bd22-24d314847d9b",
+              "name": "fk_PERSONA",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "b814bb6b-2bab-47f4-b1fd-8a2112ca00dd",
+                "sourceTableId": "4a63039c-395f-47ba-bd96-e6582ac0186d",
+                "columns": [
+                  {
+                    "id": "fk_502b47a6-e45c-4755-b449-fae58e52aede",
+                    "name": "dni_cliente",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 53
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "388f93ea-5f86-4de6-b106-065c8d198b32",
+        "type": "Table",
+        "position": {
+          "x": 611.6666666666667,
+          "y": 333
+        },
+        "data": {
+          "label": "VENDEDOR",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "fk_d68b0a38-e6ef-4e5f-8fff-16304933f32e",
+              "name": "fk_PERSONA",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "4ed50326-c433-4a74-8a5e-e7b849dadd42",
+                "sourceTableId": "4a63039c-395f-47ba-bd96-e6582ac0186d",
+                "columns": [
+                  {
+                    "id": "fk_502b47a6-e45c-4755-b449-fae58e52aede",
+                    "name": "dni_vendedor",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 53
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "d08ceee8-ab57-48c6-8141-ea63adea3776",
+        "type": "Table",
+        "position": {
+          "x": 622,
+          "y": -48.666666666666664
+        },
+        "data": {
+          "label": "DIRECCION_CLIENTE",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "93993ae6-b464-4274-b9fa-9453b8a4ff87",
+              "name": "calle",
+              "type": "VARCHAR(n)",
+              "position": 0,
+              "isPrimaryKey": false,
+              "size": "100"
+            },
+            {
+              "id": "daa5993f-1a76-4244-a227-3012443a55fc",
+              "name": "ciudad",
+              "type": "VARCHAR(n)",
+              "position": 0,
+              "isPrimaryKey": false,
+              "size": "100"
+            },
+            {
+              "id": "681092fa-ea32-4fb2-87fd-2c3569daa088",
+              "name": "codigo_postal",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": false
+            },
+            {
+              "id": "246c1991-0d5a-4d7d-b8bd-cf5fb12b3867",
+              "name": "numero",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": false
+            },
+            {
+              "id": "20dd038c-6f04-4326-949c-551d00d3686a",
+              "name": "provincia",
+              "type": "VARCHAR(n)",
+              "position": 0,
+              "isPrimaryKey": false,
+              "size": "100"
+            },
+            {
+              "id": "fk_5b64dee8-1a31-41ef-ac59-1d49cadf5b32",
+              "name": "fk_CLIENTE",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "a87d46eb-9465-4729-8a6e-41665f845896",
+                "sourceTableId": "4f3e9c20-911e-451b-95bf-ea771c801973",
+                "columns": [
+                  {
+                    "id": "fk_fk_502b47a6-e45c-4755-b449-fae58e52aede",
+                    "name": "dni_cliente",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 177
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "ba73becc-0a95-41f4-b1ac-5b013d288a88",
+        "type": "Table",
+        "position": {
+          "x": 93,
+          "y": -81.25
+        },
+        "data": {
+          "label": "COTIZACION",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "7c938da8-1c5e-4d48-8144-6cec7eeb087f",
+              "name": "id_cotizacion",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "2ffd38ef-fd7e-49fd-8d6b-4a7858c9518e",
+              "name": "fecha_emision",
+              "type": "DATE",
+              "position": 0,
+              "isPrimaryKey": false
+            },
+            {
+              "id": "cb91afa8-44d1-41f5-8b1c-049cd477febd",
+              "name": "fecha_vencimiento",
+              "type": "DATE",
+              "position": 0,
+              "isPrimaryKey": false
+            },
+            {
+              "id": "6d22e5f5-b58c-4f97-8bf4-10edc1220174",
+              "name": "precio_cotizado",
+              "type": "FLOAT",
+              "position": 0,
+              "isPrimaryKey": false
+            },
+            {
+              "id": "fk_8b684f09-f285-4301-ae16-2685335d095f",
+              "name": "fk_CLIENTE",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "75e06d14-f0d4-44ef-9a05-842317e64a19",
+                "sourceTableId": "4f3e9c20-911e-451b-95bf-ea771c801973",
+                "columns": [
+                  {
+                    "id": "fk_fk_502b47a6-e45c-4755-b449-fae58e52aede",
+                    "name": "dni_cliente",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": false
+            },
+            {
+              "id": "fk_a84f8382-6368-45aa-8434-2d481bd43a4f",
+              "name": "fk_PRODUCTO",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "6e3602c9-b2de-4025-b165-680cdc0b3c85",
+                "sourceTableId": "99fb633c-0e84-40b8-b2b6-3acfe2c9b696",
+                "columns": [
+                  {
+                    "id": "fk_adcbe3e2-1195-4904-b24b-02d85d3e2175",
+                    "name": "sku_producto",
+                    "type": "VARCHAR(n)",
+                    "size": "100"
+                  }
+                ]
+              },
+              "isPrimaryKey": false
+            }
+          ],
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 177
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "2b54fe1f-0584-4ffa-ae3e-bf277956f1c3",
+        "type": "Table",
+        "position": {
+          "x": 155.33333333333337,
+          "y": 177
+        },
+        "data": {
+          "label": "VENTA",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "8cf26cf5-167f-4a02-8dab-c5ca1b97296b",
+              "name": "cod_venta",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "773a59f3-3996-468e-b040-1d096377a081",
+              "name": "fecha",
+              "type": "DATE",
+              "position": 0,
+              "isPrimaryKey": false
+            },
+            {
+              "id": "e4e1b919-2601-4e84-a279-d78bda896b22",
+              "name": "metodo_pago",
+              "type": "VARCHAR(n)",
+              "position": 0,
+              "isPrimaryKey": false,
+              "size": "100"
+            },
+            {
+              "id": "1c3f5071-b5e6-4498-8099-3b18f98ddd5c",
+              "name": "estado",
+              "type": "VARCHAR(n)",
+              "position": 0,
+              "isPrimaryKey": false,
+              "size": "100"
+            },
+            {
+              "id": "fk_dc42f031-0d82-47ca-8ebf-1aa94bc655f1",
+              "name": "fk_CLIENTE",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "0ad9ce67-0aa6-4417-99d7-32c2be164b05",
+                "sourceTableId": "4f3e9c20-911e-451b-95bf-ea771c801973",
+                "columns": [
+                  {
+                    "id": "fk_fk_502b47a6-e45c-4755-b449-fae58e52aede",
+                    "name": "dni_cliente",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": false
+            },
+            {
+              "id": "fk_e617e137-ebc5-4cf5-9ff7-202add2a9b99",
+              "name": "fk_VENDEDOR",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "c3040fb2-a6bf-43f7-b823-cae06f9a4bef",
+                "sourceTableId": "388f93ea-5f86-4de6-b106-065c8d198b32",
+                "columns": [
+                  {
+                    "id": "fk_fk_502b47a6-e45c-4755-b449-fae58e52aede",
+                    "name": "dni_vendedor",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": false
+            }
+          ],
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 177
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "1dbbe141-f0be-4c2f-8a78-0b3ee7506dd7",
+        "type": "Table",
+        "position": {
+          "x": 151,
+          "y": 457.33333333333326
+        },
+        "data": {
+          "label": "DETALLES_VENTA",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "78e1ccdf-3fab-4854-93ea-cbdb0dd8e0cc",
+              "name": "cantidad",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": false
+            },
+            {
+              "id": "8b465018-484b-4c80-b60f-1b6d18ed5cab",
+              "name": "precio_unitario",
+              "type": "FLOAT",
+              "position": 0,
+              "isPrimaryKey": false
+            },
+            {
+              "id": "fk_c50efb6c-c1b9-43e5-9b78-eb45a8f5027d",
+              "name": "fk_VENTA",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "57248317-2704-458f-9e7c-67816f0eeab8",
+                "sourceTableId": "2b54fe1f-0584-4ffa-ae3e-bf277956f1c3",
+                "columns": [
+                  {
+                    "id": "fk_8cf26cf5-167f-4a02-8dab-c5ca1b97296b",
+                    "name": "cod_venta",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "fk_b701fa3a-0ffc-4dfe-8929-eb71267858a9",
+              "name": "fk_PRODUCTO",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "bd8edd5e-f085-4e36-afea-210e696fc6f3",
+                "sourceTableId": "99fb633c-0e84-40b8-b2b6-3acfe2c9b696",
+                "columns": [
+                  {
+                    "id": "fk_adcbe3e2-1195-4904-b24b-02d85d3e2175",
+                    "name": "sku_producto",
+                    "type": "VARCHAR(n)",
+                    "size": "100"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 127
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "99fb633c-0e84-40b8-b2b6-3acfe2c9b696",
+        "type": "Table",
+        "position": {
+          "x": -333.8666666666667,
+          "y": 443.93333333333334
+        },
+        "data": {
+          "label": "PRODUCTO",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "adcbe3e2-1195-4904-b24b-02d85d3e2175",
+              "name": "sku_producto ",
+              "type": "VARCHAR(n)",
+              "position": 0,
+              "isPrimaryKey": true,
+              "isOptional": false,
+              "size": "100"
+            },
+            {
+              "id": "5b27721f-c590-442b-9207-9ab99b857a14",
+              "name": "descripcion",
+              "type": "VARCHAR(n)",
+              "position": 0,
+              "isPrimaryKey": false,
+              "size": "100"
+            },
+            {
+              "id": "9e68f083-8f99-4edb-9130-858c608de361",
+              "name": "marca",
+              "type": "VARCHAR(n)",
+              "position": 0,
+              "isPrimaryKey": false,
+              "size": "100"
+            },
+            {
+              "id": "487f5e22-28e9-471c-ab2b-330ce43d2e62",
+              "name": "stock_disponible",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": false
+            },
+            {
+              "id": "189df21e-d6d8-41f9-9b0d-09ca5d35d075",
+              "name": "meses_garantia",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": false
+            },
+            {
+              "id": "adc5a87d-83c4-4fbe-9030-9d2e6125a9b9",
+              "name": "precio_lista",
+              "type": "FLOAT",
+              "position": 0,
+              "isPrimaryKey": false
+            },
+            {
+              "id": "05e47378-9bb8-4396-ba75-04f85ef19ae7",
+              "name": "categoria",
+              "type": "VARCHAR(n)",
+              "position": 0,
+              "isPrimaryKey": false
+            }
+          ],
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 201
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "05e41dca-bbdb-4c7b-86cd-5713d345b16b",
+        "type": "Table",
+        "position": {
+          "x": -333.59999999999997,
+          "y": 170.8
+        },
+        "data": {
+          "label": "HISTORIAL_PRECIO",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "fa76615a-348f-46de-a162-5caabe83bbab",
+              "name": "id_historial",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "ececa29d-c274-4a1a-b8d7-893027fde7f5",
+              "name": "precio_nuevo",
+              "type": "FLOAT",
+              "position": 0,
+              "isPrimaryKey": false
+            },
+            {
+              "id": "3e5528ab-42f0-4a36-bdd8-e8a9751a974f",
+              "name": "precio_anterior",
+              "type": "FLOAT",
+              "position": 0,
+              "isPrimaryKey": false
+            },
+            {
+              "id": "966e4ee4-86e1-4f78-8146-b860776fba80",
+              "name": "fecha_modificacion",
+              "type": "DATE",
+              "position": 0,
+              "isPrimaryKey": false
+            },
+            {
+              "id": "fk_d05a39e8-9b60-466f-8f87-0f7baaf2b31b",
+              "name": "fk_PRODUCTO",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "dd3cd016-1e3b-4d0b-aa49-d377767d97a7",
+                "sourceTableId": "99fb633c-0e84-40b8-b2b6-3acfe2c9b696",
+                "columns": [
+                  {
+                    "id": "fk_adcbe3e2-1195-4904-b24b-02d85d3e2175",
+                    "name": "sku_producto",
+                    "type": "VARCHAR(n)",
+                    "size": "100"
+                  }
+                ]
+              },
+              "isPrimaryKey": false
+            }
+          ],
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 152
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "30b9c58c-00d9-470d-9baa-42a9c50bec93",
+        "type": "Table",
+        "position": {
+          "x": 642.9166666666667,
+          "y": 496.83333333333337
+        },
+        "data": {
+          "label": "TECNICO",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "e8f80793-abcb-4fa8-adf0-1651e4aa30a0",
+              "name": "matricula",
+              "type": "VARCHAR(n)",
+              "position": 0,
+              "isPrimaryKey": false,
+              "size": "100"
+            },
+            {
+              "id": "69c6a01d-778d-4ba0-b7ff-e618ae74e469",
+              "name": "especialidad",
+              "type": "VARCHAR(n)",
+              "position": 0,
+              "isPrimaryKey": false,
+              "size": "100"
+            },
+            {
+              "id": "fk_e8b37f56-aa08-485d-87e3-7cd8b06768f5",
+              "name": "fk_PERSONA",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "3e1de544-2bea-483a-92cc-544847073c75",
+                "sourceTableId": "4a63039c-395f-47ba-bd96-e6582ac0186d",
+                "columns": [
+                  {
+                    "id": "fk_502b47a6-e45c-4755-b449-fae58e52aede",
+                    "name": "dni_tecnico",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 102
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "3efd3a52-8a29-4043-94f0-d49cfae3cdac",
+        "type": "Table",
+        "position": {
+          "x": -725,
+          "y": 486.75
+        },
+        "data": {
+          "label": "PROVISION_PRODUCTO",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "fk_b544dc99-2c16-4239-80c4-e7b1ada3a7b2",
+              "name": "fk_PRODUCTO",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "209d8c77-2619-44bf-b4aa-7ccdd8a020ec",
+                "sourceTableId": "99fb633c-0e84-40b8-b2b6-3acfe2c9b696",
+                "columns": [
+                  {
+                    "id": "fk_adcbe3e2-1195-4904-b24b-02d85d3e2175",
+                    "name": "sku_producto",
+                    "type": "VARCHAR(n)",
+                    "size": "100"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "fk_a38f2f6f-e62b-48a6-977a-f8aaa261a480",
+              "name": "fk_PROVEEDOR",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "46f03f2c-42ed-4e5d-b42f-fe1492428c11",
+                "sourceTableId": "13348115-7d6c-47a1-9d90-83ec82d2beef",
+                "columns": [
+                  {
+                    "id": "fk_85910600-4582-4960-ac12-5c0e8cf49f55",
+                    "name": "cuit_proveedor",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 78
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "cfa5f2a9-f1bc-407d-8d40-f85e771be9b6",
+        "type": "Table",
+        "position": {
+          "x": 153.33333333333334,
+          "y": 707.3333333333334
+        },
+        "data": {
+          "label": "GARANTIA",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "db480f3a-ebd3-45bc-bb23-6727746e215a",
+              "name": "id_garantia",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "901d2eb5-9bac-473e-a880-f6ff563f1e57",
+              "name": "descripcion_falla",
+              "type": "VARCHAR(n)",
+              "position": 0,
+              "isPrimaryKey": false,
+              "size": "100"
+            },
+            {
+              "id": "a3cfaea3-8bcb-4c2e-99e6-952afd84da03",
+              "name": "estado",
+              "type": "VARCHAR(n)",
+              "position": 0,
+              "isPrimaryKey": false,
+              "size": "100"
+            },
+            {
+              "id": "afb73997-3038-4980-bddc-56555f5f0b08",
+              "name": "fecha_ingreso",
+              "type": "DATE",
+              "position": 0,
+              "isPrimaryKey": false
+            },
+            {
+              "id": "e72d8c9e-94e0-41a8-a2b7-ee8a73102d9a",
+              "name": "fecha_resolucion",
+              "type": "DATE",
+              "position": 0,
+              "isPrimaryKey": false
+            },
+            {
+              "id": "fk_c98e10e3-8d3d-45c3-9488-673dc62ec6d3",
+              "name": "fk_TECNICO",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "ea3a4c8e-9b43-4593-99cd-a9c976fa9610",
+                "sourceTableId": "30b9c58c-00d9-470d-9baa-42a9c50bec93",
+                "columns": [
+                  {
+                    "id": "fk_fk_502b47a6-e45c-4755-b449-fae58e52aede",
+                    "name": "dni_tecnico",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": false
+            },
+            {
+              "id": "fk_7f6cf2c3-2dcc-487a-ab62-bb0274a1263a",
+              "name": "fk_DETALLES_VENTA",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "840006c6-6b40-4073-954d-8f222309dbd5",
+                "sourceTableId": "1dbbe141-f0be-4c2f-8a78-0b3ee7506dd7",
+                "columns": [
+                  {
+                    "id": "fk_fk_8cf26cf5-167f-4a02-8dab-c5ca1b97296b",
+                    "name": "cod_venta",
+                    "type": "INT"
+                  },
+                  {
+                    "id": "fk_fk_adcbe3e2-1195-4904-b24b-02d85d3e2175",
+                    "name": "sku_producto",
+                    "type": "VARCHAR(n)"
+                  }
+                ]
+              }
+            }
+          ],
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 218
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "13348115-7d6c-47a1-9d90-83ec82d2beef",
+        "type": "Table",
+        "position": {
+          "x": -679,
+          "y": 225
+        },
+        "data": {
+          "label": "PROVEEDOR",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "85910600-4582-4960-ac12-5c0e8cf49f55",
+              "name": "cuit_proveedor",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "08c27885-fb87-4f94-b2ca-5fed3e48a95e",
+              "name": "email",
+              "type": "VARCHAR(n)",
+              "position": 0,
+              "isPrimaryKey": false,
+              "size": "100"
+            },
+            {
+              "id": "1eb297a0-ab6a-4c46-8c23-8e9867feda56",
+              "name": "razon_social",
+              "type": "VARCHAR(n)",
+              "position": 0,
+              "isPrimaryKey": false,
+              "size": "100"
+            },
+            {
+              "id": "f890833d-8892-4201-94d8-4f2f82e5e860",
+              "name": "telefono",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": false
+            }
+          ],
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 126
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "8936a277-9e53-47ea-9d68-5a3147eb613d",
+        "type": "Table",
+        "position": {
+          "x": -712,
+          "y": -6
+        },
+        "data": {
+          "label": "DIRECCION_PROVEEDOR",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "c7d0eb28-b936-45ff-8fe8-d9a242694085",
+              "name": "calle",
+              "type": "VARCHAR(n)",
+              "position": 0,
+              "isPrimaryKey": false,
+              "size": "100"
+            },
+            {
+              "id": "cac8e9d2-3a2b-46e9-b16d-5e25321d8bf5",
+              "name": "ciudad ",
+              "type": "VARCHAR(n)",
+              "position": 0,
+              "isPrimaryKey": false,
+              "size": "100"
+            },
+            {
+              "id": "5f3cba60-a78a-49ca-85c0-706e3dd85671",
+              "name": "codigo_postaj",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": false
+            },
+            {
+              "id": "b62f84b7-854c-46a8-9739-101aaf206bfd",
+              "name": "numero",
+              "type": "INT",
+              "position": 0,
+              "isPrimaryKey": false
+            },
+            {
+              "id": "19c02fa1-42c5-488e-b5a8-d33a5e4bc3d6",
+              "name": "provincia ",
+              "type": "VARCHAR(n)",
+              "position": 0,
+              "isPrimaryKey": false,
+              "size": "100"
+            },
+            {
+              "id": "fk_1d5fa82e-fe35-4edd-aaa5-b1ab792e1ad6",
+              "name": "fk_PROVEEDOR",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "8486cef4-2575-4167-bacb-cf5dea581342",
+                "sourceTableId": "13348115-7d6c-47a1-9d90-83ec82d2beef",
+                "columns": [
+                  {
+                    "id": "fk_85910600-4582-4960-ac12-5c0e8cf49f55",
+                    "name": "cuit_proveedor",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "isSelected": false
+        },
+        "measured": {
+          "width": 240,
+          "height": 177
+        },
+        "selected": false,
+        "dragging": false
+      }
+    ],
+    "edges": [
+      {
+        "id": "4a63039c-395f-47ba-bd96-e6582ac0186d->4f3e9c20-911e-451b-95bf-ea771c801973_b814bb6b-2bab-47f4-b1fd-8a2112ca00dd",
+        "type": "Relational",
+        "source": "4a63039c-395f-47ba-bd96-e6582ac0186d",
+        "targetHandle": "foreign-key-handle-b814bb6b-2bab-47f4-b1fd-8a2112ca00dd",
+        "target": "4f3e9c20-911e-451b-95bf-ea771c801973",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "b814bb6b-2bab-47f4-b1fd-8a2112ca00dd",
+            "sourceTableId": "4a63039c-395f-47ba-bd96-e6582ac0186d",
+            "columns": [
+              {
+                "id": "fk_502b47a6-e45c-4755-b449-fae58e52aede",
+                "name": "dni",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "4a63039c-395f-47ba-bd96-e6582ac0186d->388f93ea-5f86-4de6-b106-065c8d198b32_4ed50326-c433-4a74-8a5e-e7b849dadd42",
+        "type": "Relational",
+        "source": "4a63039c-395f-47ba-bd96-e6582ac0186d",
+        "targetHandle": "foreign-key-handle-4ed50326-c433-4a74-8a5e-e7b849dadd42",
+        "target": "388f93ea-5f86-4de6-b106-065c8d198b32",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "4ed50326-c433-4a74-8a5e-e7b849dadd42",
+            "sourceTableId": "4a63039c-395f-47ba-bd96-e6582ac0186d",
+            "columns": [
+              {
+                "id": "fk_502b47a6-e45c-4755-b449-fae58e52aede",
+                "name": "dni",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "4f3e9c20-911e-451b-95bf-ea771c801973->d08ceee8-ab57-48c6-8141-ea63adea3776_a87d46eb-9465-4729-8a6e-41665f845896",
+        "type": "Relational",
+        "source": "4f3e9c20-911e-451b-95bf-ea771c801973",
+        "targetHandle": "foreign-key-handle-a87d46eb-9465-4729-8a6e-41665f845896",
+        "target": "d08ceee8-ab57-48c6-8141-ea63adea3776",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "a87d46eb-9465-4729-8a6e-41665f845896",
+            "sourceTableId": "4f3e9c20-911e-451b-95bf-ea771c801973",
+            "columns": [
+              {
+                "id": "fk_fk_502b47a6-e45c-4755-b449-fae58e52aede",
+                "name": "dni_cliente",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "4f3e9c20-911e-451b-95bf-ea771c801973->ba73becc-0a95-41f4-b1ac-5b013d288a88_75e06d14-f0d4-44ef-9a05-842317e64a19",
+        "type": "Relational",
+        "source": "4f3e9c20-911e-451b-95bf-ea771c801973",
+        "targetHandle": "foreign-key-handle-75e06d14-f0d4-44ef-9a05-842317e64a19",
+        "target": "ba73becc-0a95-41f4-b1ac-5b013d288a88",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "75e06d14-f0d4-44ef-9a05-842317e64a19",
+            "sourceTableId": "4f3e9c20-911e-451b-95bf-ea771c801973",
+            "columns": [
+              {
+                "id": "fk_fk_502b47a6-e45c-4755-b449-fae58e52aede",
+                "name": "dni_cliente",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "4f3e9c20-911e-451b-95bf-ea771c801973->2b54fe1f-0584-4ffa-ae3e-bf277956f1c3_0ad9ce67-0aa6-4417-99d7-32c2be164b05",
+        "type": "Relational",
+        "source": "4f3e9c20-911e-451b-95bf-ea771c801973",
+        "targetHandle": "foreign-key-handle-0ad9ce67-0aa6-4417-99d7-32c2be164b05",
+        "target": "2b54fe1f-0584-4ffa-ae3e-bf277956f1c3",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "0ad9ce67-0aa6-4417-99d7-32c2be164b05",
+            "sourceTableId": "4f3e9c20-911e-451b-95bf-ea771c801973",
+            "columns": [
+              {
+                "id": "fk_fk_502b47a6-e45c-4755-b449-fae58e52aede",
+                "name": "dni_cliente",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "388f93ea-5f86-4de6-b106-065c8d198b32->2b54fe1f-0584-4ffa-ae3e-bf277956f1c3_c3040fb2-a6bf-43f7-b823-cae06f9a4bef",
+        "type": "Relational",
+        "source": "388f93ea-5f86-4de6-b106-065c8d198b32",
+        "targetHandle": "foreign-key-handle-c3040fb2-a6bf-43f7-b823-cae06f9a4bef",
+        "target": "2b54fe1f-0584-4ffa-ae3e-bf277956f1c3",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "c3040fb2-a6bf-43f7-b823-cae06f9a4bef",
+            "sourceTableId": "388f93ea-5f86-4de6-b106-065c8d198b32",
+            "columns": [
+              {
+                "id": "fk_fk_502b47a6-e45c-4755-b449-fae58e52aede",
+                "name": "dni_cliente",
+                "type": "INT"
+              }
+            ]
+          }
+        },
+        "selected": false
+      },
+      {
+        "id": "2b54fe1f-0584-4ffa-ae3e-bf277956f1c3->1dbbe141-f0be-4c2f-8a78-0b3ee7506dd7_57248317-2704-458f-9e7c-67816f0eeab8",
+        "type": "Relational",
+        "source": "2b54fe1f-0584-4ffa-ae3e-bf277956f1c3",
+        "targetHandle": "foreign-key-handle-57248317-2704-458f-9e7c-67816f0eeab8",
+        "target": "1dbbe141-f0be-4c2f-8a78-0b3ee7506dd7",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "57248317-2704-458f-9e7c-67816f0eeab8",
+            "sourceTableId": "2b54fe1f-0584-4ffa-ae3e-bf277956f1c3",
+            "columns": [
+              {
+                "id": "fk_8cf26cf5-167f-4a02-8dab-c5ca1b97296b",
+                "name": "cod_venta",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "99fb633c-0e84-40b8-b2b6-3acfe2c9b696->ba73becc-0a95-41f4-b1ac-5b013d288a88_6e3602c9-b2de-4025-b165-680cdc0b3c85",
+        "type": "Relational",
+        "source": "99fb633c-0e84-40b8-b2b6-3acfe2c9b696",
+        "targetHandle": "foreign-key-handle-6e3602c9-b2de-4025-b165-680cdc0b3c85",
+        "target": "ba73becc-0a95-41f4-b1ac-5b013d288a88",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "6e3602c9-b2de-4025-b165-680cdc0b3c85",
+            "sourceTableId": "99fb633c-0e84-40b8-b2b6-3acfe2c9b696",
+            "columns": [
+              {
+                "id": "fk_adcbe3e2-1195-4904-b24b-02d85d3e2175",
+                "name": "sku",
+                "type": "VARCHAR(n)"
+              }
+            ]
+          }
+        },
+        "selected": false
+      },
+      {
+        "id": "99fb633c-0e84-40b8-b2b6-3acfe2c9b696->1dbbe141-f0be-4c2f-8a78-0b3ee7506dd7_bd8edd5e-f085-4e36-afea-210e696fc6f3",
+        "type": "Relational",
+        "source": "99fb633c-0e84-40b8-b2b6-3acfe2c9b696",
+        "targetHandle": "foreign-key-handle-bd8edd5e-f085-4e36-afea-210e696fc6f3",
+        "target": "1dbbe141-f0be-4c2f-8a78-0b3ee7506dd7",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "bd8edd5e-f085-4e36-afea-210e696fc6f3",
+            "sourceTableId": "99fb633c-0e84-40b8-b2b6-3acfe2c9b696",
+            "columns": [
+              {
+                "id": "fk_adcbe3e2-1195-4904-b24b-02d85d3e2175",
+                "name": "sku",
+                "type": "VARCHAR(n)"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "99fb633c-0e84-40b8-b2b6-3acfe2c9b696->05e41dca-bbdb-4c7b-86cd-5713d345b16b_dd3cd016-1e3b-4d0b-aa49-d377767d97a7",
+        "type": "Relational",
+        "source": "99fb633c-0e84-40b8-b2b6-3acfe2c9b696",
+        "targetHandle": "foreign-key-handle-dd3cd016-1e3b-4d0b-aa49-d377767d97a7",
+        "target": "05e41dca-bbdb-4c7b-86cd-5713d345b16b",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "dd3cd016-1e3b-4d0b-aa49-d377767d97a7",
+            "sourceTableId": "99fb633c-0e84-40b8-b2b6-3acfe2c9b696",
+            "columns": [
+              {
+                "id": "fk_adcbe3e2-1195-4904-b24b-02d85d3e2175",
+                "name": "sku",
+                "type": "VARCHAR(n)"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "4a63039c-395f-47ba-bd96-e6582ac0186d->30b9c58c-00d9-470d-9baa-42a9c50bec93_3e1de544-2bea-483a-92cc-544847073c75",
+        "type": "Relational",
+        "source": "4a63039c-395f-47ba-bd96-e6582ac0186d",
+        "targetHandle": "foreign-key-handle-3e1de544-2bea-483a-92cc-544847073c75",
+        "target": "30b9c58c-00d9-470d-9baa-42a9c50bec93",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "3e1de544-2bea-483a-92cc-544847073c75",
+            "sourceTableId": "4a63039c-395f-47ba-bd96-e6582ac0186d",
+            "columns": [
+              {
+                "id": "fk_502b47a6-e45c-4755-b449-fae58e52aede",
+                "name": "dni",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "99fb633c-0e84-40b8-b2b6-3acfe2c9b696->3efd3a52-8a29-4043-94f0-d49cfae3cdac_209d8c77-2619-44bf-b4aa-7ccdd8a020ec",
+        "type": "Relational",
+        "source": "99fb633c-0e84-40b8-b2b6-3acfe2c9b696",
+        "targetHandle": "foreign-key-handle-209d8c77-2619-44bf-b4aa-7ccdd8a020ec",
+        "target": "3efd3a52-8a29-4043-94f0-d49cfae3cdac",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "209d8c77-2619-44bf-b4aa-7ccdd8a020ec",
+            "sourceTableId": "99fb633c-0e84-40b8-b2b6-3acfe2c9b696",
+            "columns": [
+              {
+                "id": "fk_adcbe3e2-1195-4904-b24b-02d85d3e2175",
+                "name": "sku",
+                "type": "VARCHAR(n)"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "30b9c58c-00d9-470d-9baa-42a9c50bec93->cfa5f2a9-f1bc-407d-8d40-f85e771be9b6_ea3a4c8e-9b43-4593-99cd-a9c976fa9610",
+        "type": "Relational",
+        "source": "30b9c58c-00d9-470d-9baa-42a9c50bec93",
+        "targetHandle": "foreign-key-handle-ea3a4c8e-9b43-4593-99cd-a9c976fa9610",
+        "target": "cfa5f2a9-f1bc-407d-8d40-f85e771be9b6",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "ea3a4c8e-9b43-4593-99cd-a9c976fa9610",
+            "sourceTableId": "30b9c58c-00d9-470d-9baa-42a9c50bec93",
+            "columns": [
+              {
+                "id": "fk_fk_502b47a6-e45c-4755-b449-fae58e52aede",
+                "name": "dni_tecnico",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "13348115-7d6c-47a1-9d90-83ec82d2beef->3efd3a52-8a29-4043-94f0-d49cfae3cdac_46f03f2c-42ed-4e5d-b42f-fe1492428c11",
+        "type": "Relational",
+        "source": "13348115-7d6c-47a1-9d90-83ec82d2beef",
+        "targetHandle": "foreign-key-handle-46f03f2c-42ed-4e5d-b42f-fe1492428c11",
+        "target": "3efd3a52-8a29-4043-94f0-d49cfae3cdac",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "46f03f2c-42ed-4e5d-b42f-fe1492428c11",
+            "sourceTableId": "13348115-7d6c-47a1-9d90-83ec82d2beef",
+            "columns": [
+              {
+                "id": "fk_85910600-4582-4960-ac12-5c0e8cf49f55",
+                "name": "cuit",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "1dbbe141-f0be-4c2f-8a78-0b3ee7506dd7->cfa5f2a9-f1bc-407d-8d40-f85e771be9b6_840006c6-6b40-4073-954d-8f222309dbd5",
+        "type": "Relational",
+        "source": "1dbbe141-f0be-4c2f-8a78-0b3ee7506dd7",
+        "targetHandle": "foreign-key-handle-840006c6-6b40-4073-954d-8f222309dbd5",
+        "target": "cfa5f2a9-f1bc-407d-8d40-f85e771be9b6",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "840006c6-6b40-4073-954d-8f222309dbd5",
+            "sourceTableId": "1dbbe141-f0be-4c2f-8a78-0b3ee7506dd7",
+            "columns": [
+              {
+                "id": "fk_fk_8cf26cf5-167f-4a02-8dab-c5ca1b97296b",
+                "name": "cod_venta",
+                "type": "INT"
+              },
+              {
+                "id": "fk_fk_adcbe3e2-1195-4904-b24b-02d85d3e2175",
+                "name": "sku_producto",
+                "type": "VARCHAR(n)"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "13348115-7d6c-47a1-9d90-83ec82d2beef->8936a277-9e53-47ea-9d68-5a3147eb613d_8486cef4-2575-4167-bacb-cf5dea581342",
+        "type": "Relational",
+        "source": "13348115-7d6c-47a1-9d90-83ec82d2beef",
+        "targetHandle": "foreign-key-handle-8486cef4-2575-4167-bacb-cf5dea581342",
+        "target": "8936a277-9e53-47ea-9d68-5a3147eb613d",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "8486cef4-2575-4167-bacb-cf5dea581342",
+            "sourceTableId": "13348115-7d6c-47a1-9d90-83ec82d2beef",
+            "columns": [
+              {
+                "id": "fk_85910600-4582-4960-ac12-5c0e8cf49f55",
+                "name": "cuit",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "viewport": {
+      "x": 428.89583333333326,
+      "y": 102.47916666666663,
+      "zoom": 0.5
+    }
+  },
+  "name": "erdplus_relacional.v2",
+  "folder": {
+    "name": "Diagrams",
+    "folderType": 1,
+    "depth": 0,
+    "id": 381733
+  },
+  "id": 757793,
+  "updatedAtTimestamp": 1796503588
+}

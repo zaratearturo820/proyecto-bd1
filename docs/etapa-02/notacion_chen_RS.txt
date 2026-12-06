@@ -1,0 +1,179 @@
+================================================================================
+DIAGRAMA ENTIDAD-RELACIÓN - NOTACIÓN DE CHEN (VERSIÓN UNIFICADA / CORREGIDA)
+Derivado del Esquema Relacional Etapa 2 (NovaByte)
+Iteración 2: unifica esta versión con una segunda propuesta de otro LLM,
+corrige errores detectados en ambas y deja una única versión verificada
+contra el esquema relacional original.
+================================================================================
+
+-----------------------------------------------------------------------------------------
+0. CAMBIOS DE ESTA ITERACIÓN (respecto a la v1 propia y a la v2 comparada)
+-----------------------------------------------------------------------------------------
+- Se elimina el atributo "precio_venta_pactado" en VENTA: NO existe en el
+  esquema relacional original (error introducido por la otra versión).
+- VENTA no se relaciona de forma directa con PRODUCTO: lo hace por DETALLES_VENTA.
+- Las relaciones N:M sin atributos propios (PROVEEDOR-PRODUCTO) se representan 
+  como rombos M:N puros, sin entidad asociativa intermedia, porque PROVISION_PRODUCTO
+  en el relacional no tienen atributos propios más allá de las FKs: son solo el 
+  artefacto de traducir una relación M:N a tablas, no entidades conceptuales reales.
+- Se adopta notación IS_A explícita para la especialización PERSONA -> CLIENTE / VENDEDOR
+  / TECNICO (más estándar en Chen que un rombo genérico "es_un"). 
+- La relación N:M PRODUCTO-VENTA SÍ tiene atributos propios (cantidad, precio_unitario) 
+  en el relacional (DETALLES_VENTA), por lo que se modela como una entidad débil asociativa
+  (no un rombo M:N).
+- Se corrige la cardinalidad de CLIENTE-VENTA y de VENDEDOR-VENTA: no es (1,1)-(1,1) total 
+  en ambos lados. Del lado VENTA es obligatoria (1,1) (toda venta requiere un cliente y 
+  vendedor),pero del lado de cliente y vendedor es opcional (0,1) (no todo cliente necesariamente 
+  realiza una compra y no todo vendedor efectua una venta).
+- Se corrige la cardinalidad de TECNICO-GARANTIA : no es (1,1)-(1,N) total en ambos lados. Del 
+  lado GARANTIA es obligatoria (1,1) (toda garantia requiere un tecnico), pero del lado de 
+  tecnico es opcional (0,N) (no todo tecnico necesariamente atiende una garantia).
+- Se elimina el atributo "monto_total" en Venta porque el monto total se obtendra a traves de 
+  la suma de los precios unitarios de cada producto en DETALLES_VENTA.
+- Se elimina relacion que vincula GARANTIA con VENTAS y se la reemplaza por una que vincula 
+  GARANTIA con DETALLES_VENTA porque  la garantía es sobre un producto específico de una compra,
+  no sobre la compra entera.
+- Se corrige la cardinalidad de DETALLES_VENTA-GARANTIA: no es (1,1)-(1,N) total en ambos lados. 
+  Del lado GARANTIA es obligatoria (1,1) (toda garantía corresponde a un único detalle de venta), 
+  pero del lado DETALLES_VENTA es opcional (0,N) (no todo producto vendido genera una garantía, y 
+  uno puede generar varias).
+
+
+  --------------------------------------------------------------------------------
+1. LEYENDA DE SIMBOLOGÍA (NOTACIÓN CHEN)
+--------------------------------------------------------------------------------
+- ENTIDAD FUERTE:          [ NOMBRE_ENTIDAD ]
+- ENTIDAD DÉBIL:           [[ NOMBRE_ENTIDAD ]]
+- ATRIBUTO:                ( atributo )
+- ATRIBUTO CLAVE (PK):     ( *atributo_clave* )
+- ATRIBUTO OPCIONAL:       ( atributo? )
+- ATRIBUTO DE RELACIÓN:    < RELACION > -- ( atributo )
+- RELACIÓN:                < nombre_relacion >
+- RELACIÓN IDENTIFICADORA: <<identifica>>  (para entidad débil)
+- ESPECIALIZACIÓN:         ISA (triángulo)
+- CARDINALIDAD (min,max):  (0,1) (1,1) (0,N) (1,N)   [también se anota 1:1, 1:N, M:N]
+
+
+--------------------------------------------------------------------------------
+2. ENTIDADES FUERTES Y ATRIBUTOS (sin FKs como atributos)
+--------------------------------------------------------------------------------
+
+[ PROVEEDOR ]
+    ( *cuit_proveedor* )
+    ( email )
+    ( razon_social )
+    ( telefono )
+
+[[ DIRECCION_PROVEEDOR ]]   -- entidad débil, dependiente de PROVEEDOR
+    ( calle )
+    ( numero )
+    ( ciudad )
+    ( provincia )
+    ( codigo_postal )
+
+[ PRODUCTO ]
+    ( *sku* )
+    ( descripcion )
+    ( marca )
+    ( stock_disponible )
+    ( meses_garantia )
+    ( precio_lista )
+    ( categoria )
+  
+[ HISTORIAL_PRECIO ]
+    ( *id_historial* )
+    ( precio_nuevo )
+    ( precio_anterior )
+    ( fecha_modificacion )
+
+[ PERSONA ]   -- entidad genérica / supertipo de la jerarquía ISA
+    ( *dni* )
+    ( nombre )
+    ( apellido )
+    ( cuil )
+    ( email )
+    ( telefono )
+
+[ CLIENTE ]   -- subtipo de PERSONA
+    ( *dni_cliente* )
+
+[ VENDEDOR ]  -- subtipo de PERSONA
+    ( *dni_vendedor* )
+
+[ TECNICO ]   -- subtipo de PERSONA
+    ( *dni_tecnico* )
+    ( matricula )
+    ( especialidad )
+
+[[ DIRECCION_CLIENTE ]]   -- entidad débil, dependiente de CLIENTE
+    ( calle )
+    ( numero )
+    ( ciudad )
+    ( provincia )
+    ( codigo_postal )
+
+[ COTIZACION ]
+    ( *id_cotizacion* )
+    ( fecha_emision )
+    ( fecha_vencimiento )
+    ( precio_cotizado )
+
+[ VENTA ]
+    ( *cod_venta* )
+    ( fecha )
+    ( metodo_pago )
+    ( estado )
+
+[[ DETALLES_VENTA ]]   -- identificada por VENTA y PRODUCTO
+    ( cantidad )
+    ( precio_unitario )
+
+[ GARANTIA ]
+    (*id_garantia*) 
+    (descripcion_falla) 
+    (estado) 
+    (fecha_ingreso)
+    (fecha_resolucion)
+
+--------------------------------------------------------------------------------
+3. JERARQUÍA DE ESPECIALIZACIÓN (ISA)
+--------------------------------------------------------------------------------
+
+                  [ PERSONA ]                     -- (total, exclusiva: todo DNI 
+                      |                               cargado es cliente o vendedor 
+                     ISA                              o tecnico, no los tres.
+        /              |              \               ajustar si el negocio permite
+    [ CLIENTE ]     [ VENDEDOR ]    [ TECNICO ]       que la persona sean las tres
+                                                      cosas o dos de ellas).
+
+--------------------------------------------------------------------------------
+4. RELACIONES (ROMBOS) Y CARDINALIDADES
+--------------------------------------------------------------------------------
+
+-- Direcciones (entidades débiles, relación identificadora) --
+[ PROVEEDOR ] (1,1) ──── <<posee_dir_p>> ──── (1,1) [[ DIRECCION_PROVEEDOR ]]
+[ CLIENTE ]   (1,1) ──── <<posee_dir_c>> ──── (1,1) [[ DIRECCION_CLIENTE ]]
+
+-- Proveedores <-> Catálogo (M:N puras, sin atributos propios) --
+[ PROVEEDOR ] (1,N) ──── < suministra > ──── (1,N) [ PRODUCTO ]
+
+-- Producto y su inventario / histórico / cotizaciones --
+[ PRODUCTO ]   (1,1) ──── < registra >  ──── (0,N) [ HISTORIAL_PRECIO ]
+[ PRODUCTO ]   (1,1) ──── < cotiza >    ──── (0,N) [ COTIZACION ]
+[ CLIENTE ]    (1,1) ──── < solicita >  ──── (0,N) [ COTIZACION ]
+
+-- Venta --
+[ CLIENTE ]    (1,1) ──── < realiza >   ────  (0,N) [ VENTA ]
+[ VENDEDOR ]   (1,1) ──── < atiende >   ────  (0,N) [ VENTA ]
+
+--- Detalles venta (entidades debiles, relacion identificadora)
+[ VENTA ]      (1,1) ──── <<contiene>>  ──── (1,N) [[DETALLES_VENTA]]
+[ PRODUCTO ]   (1,1) ──── <<figura>>    ──── (0,N) [[DETALLES_VENTA]]
+
+-- Garantia --
+[[ DETALLES_VENTA ]] (1,1) ────  < genera > ──── (0,N) [ GARANTIA ]
+[ TECNICO ]      (1,1) ──── < atiende >    ──── (0,N) [ GARANTIA ]
+
+================================================================================
+FIN DEL DOCUMENTO
+================================================================================
