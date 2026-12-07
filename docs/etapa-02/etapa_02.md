@@ -129,7 +129,7 @@ El diseño relacional presentado en esta etapa cumple de forma estricta con la *
 
 ### Esquema relacional
 
-![Esquema relacional Etapa 2](esquema_relacional_etapa_02.png)
+![Esquema relacional Etapa 2](Esquema_relacional_etapa_02.png)
 
 Fuente editable: [archivo_erdplus_relacional.v2.erdplus](archivos_erdplus/archivo_erdplus_relacional.v2.erdplus) (abrir en [ERDPlus](https://erdplus.com)).
 
