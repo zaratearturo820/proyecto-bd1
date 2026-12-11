@@ -9,7 +9,7 @@ Proyecto integrador de Base de Datos I — FACENA (UNNE): base relacional en 3FN
 | I. Requerimientos | ¿Qué necesita el negocio? | [docs/etapa-01/](docs/etapa-01/) | | |
 | II. Modelado | ¿Cómo representamos la información? | [docs/etapa-02/](docs/etapa-02/) | | |
 | III. Implementación | ¿Cómo construimos la BD? | [docs/etapa-03/](docs/etapa-03/) y [sql/ddl/](sql/ddl/) | | |
-| IV. Consultas | ¿Cómo obtenemos información? | [docs/etapa-04/](docs/etapa-04/) y [sql/consultas/](sql/consultas/) | | |
+| IV. Consultas | ¿Cómo obtenemos información? | [docs/etapa-04/](docs/etapa-04/) y [sql/Consultas/](sql/consultas/) | | |
 | V. Temas técnicos | ¿Cómo la hacemos robusta? | [docs/etapa-05/](docs/etapa-05/) | | |
 
 Documentos fuente por etapa:
